@@ -1,0 +1,4 @@
+embarked,geonameid,name,latitude,longitude,feature_class,feature_code,country_code,population,modification_date
+S,2637487,Southampton,50.90395,-1.40428,P,PPLA2,GB,269781,2023-10-16
+C,3025466,Cherbourg,49.63984,-1.61636,P,PPLA3,FR,26655,2025-03-31
+Q,2965260,Cobh,51.85046,-8.2948,P,PPL,IE,14148,2026-06-14

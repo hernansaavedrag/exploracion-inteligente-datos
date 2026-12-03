@@ -1,0 +1,5 @@
+port_name,port_country,pasajeros,supervivientes,tasa_supervivencia
+Cherbourg,France,168,93,55.35714285714286
+Queenstown,Ireland,77,30,38.961038961038966
+Southampton,United Kingdom,644,217,33.69565217391305
+,,2,2,100.0

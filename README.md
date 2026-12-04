@@ -1,5 +1,28 @@
 # Exploración Inteligente para la Ciencia de Datos
 
+## Evaluaciones del proyecto
+
+El repositorio documenta el desarrollo progresivo
+del análisis exploratorio del dataset Titanic.
+
+| Evaluación | Documentación | Notebook definitivo | Informe PDF |
+|---|---|---|---|
+| Sumativa 1 - Fase 1 | [Ver documentación](#sumativa-1--fase-1) | [Notebook](notebooks/fase1_eda_final.ipynb) | [Informe](informes/Informe_Sumativa1_Fase1_Titanic_Final.pdf) |
+| Sumativa 2 - Fases 2 y 3 | [Ver documentación](sumativa2/README.md) | [Notebook](sumativa2/notebooks/mcdi503_f23_sumativo_grupo1.ipynb) | [Informe](sumativa2/informes/mcdi503_f23_sumativo_grupo1.pdf) |
+
+La Sumativa 2 profundiza en la calidad de datos,
+limpieza, integración de fuentes externas mediante
+GeoNames, transformaciones, análisis univariado
+y bivariado, patrones, anomalías y reproducibilidad.
+
+La ejecución del notebook de la Sumativa 2 fue
+validada en un entorno Python independiente,
+con 42 celdas de código ejecutadas y cero errores.
+
+---
+
+
+
 ## Sumativa 1 – Fase 1
 
 ### Factores asociados a la supervivencia de los pasajeros del Titanic: un análisis exploratorio reproducible

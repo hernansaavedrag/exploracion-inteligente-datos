@@ -1,0 +1,103 @@
+name: MCDI503 - Sumativa 3 CI
+
+on:
+  push:
+    branches:
+      - hernan-f4
+      - lenin-f4
+      - rodrigo-f4
+      - sumativa3-integracion
+      - sumativa3-final
+      - main
+    paths:
+      - 'sumativa3/**'
+      - '.github/workflows/sumativa3-ci.yml'
+
+  pull_request:
+    branches:
+      - sumativa3-integracion
+      - sumativa3-final
+      - main
+    paths:
+      - 'sumativa3/**'
+      - '.github/workflows/sumativa3-ci.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validacion:
+
+    name: Validacion - ${{ matrix.os }}
+
+    runs-on: ${{ matrix.os }}
+
+    timeout-minutes: 20
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    env:
+      MPLBACKEND: Agg
+
+    steps:
+
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+          cache: pip
+          cache-dependency-path: sumativa3/requirements.txt
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r sumativa3/requirements.txt
+          python -m pip check
+
+      - name: Validar fuentes originales
+        run: python sumativa3/scripts/cargar_datos.py
+
+      - name: Validar arquitectura del pipeline
+        run: python sumativa3/scripts/pipeline_final.py
+
+      - name: Ejecutar pruebas automatizadas
+        run: >
+          python -m pytest
+          sumativa3/pruebas/test_pipeline.py
+          -v
+          --junitxml=resultados_ci.xml
+
+      - name: Registrar kernel de validacion
+        run: >
+          python -m ipykernel install
+          --user
+          --name mcdi503-s3
+          --display-name "Python MCDI503 S3"
+
+      - name: Ejecutar notebook de Hernan
+        run: >
+          python -m nbconvert
+          --to notebook
+          --execute
+          --inplace
+          --ExecutePreprocessor.timeout=300
+          --ExecutePreprocessor.kernel_name=mcdi503-s3
+          sumativa3/notebooks/hernan_f4.ipynb
+
+      - name: Publicar evidencia de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-${{ matrix.os }}
+          path: |
+            resultados_ci.xml
+            sumativa3/notebooks/hernan_f4.ipynb
+          retention-days: 30

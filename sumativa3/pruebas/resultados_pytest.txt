@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- entorno virtual s3
+cachedir: .pytest_cache
+rootdir: repositorio
+plugins: anyio-4.16.0, platformdirs-4.14.10
+collecting ... collected 20 items
+
+sumativa3/pruebas/test_pipeline.py::test_dimensiones_titanic PASSED      [  5%]
+sumativa3/pruebas/test_pipeline.py::test_dimension_geonames PASSED       [ 10%]
+sumativa3/pruebas/test_pipeline.py::test_dimensiones_integracion PASSED  [ 15%]
+sumativa3/pruebas/test_pipeline.py::test_identificadores_unicos PASSED   [ 20%]
+sumativa3/pruebas/test_pipeline.py::test_conservacion_supervivientes PASSED [ 25%]
+sumativa3/pruebas/test_pipeline.py::test_cobertura_geonames PASSED       [ 30%]
+sumativa3/pruebas/test_pipeline.py::test_conservacion_faltantes_originales PASSED [ 35%]
+sumativa3/pruebas/test_pipeline.py::test_predictores_validos PASSED      [ 40%]
+sumativa3/pruebas/test_pipeline.py::test_rechazar_predictores_prohibidos[survived] PASSED [ 45%]
+sumativa3/pruebas/test_pipeline.py::test_rechazar_predictores_prohibidos[alive] PASSED [ 50%]
+sumativa3/pruebas/test_pipeline.py::test_rechazar_predictores_prohibidos[passenger_id] PASSED [ 55%]
+sumativa3/pruebas/test_pipeline.py::test_rechazar_predictores_prohibidos[_merge] PASSED [ 60%]
+sumativa3/pruebas/test_pipeline.py::test_dimensiones_particion PASSED    [ 65%]
+sumativa3/pruebas/test_pipeline.py::test_particiones_disjuntas PASSED    [ 70%]
+sumativa3/pruebas/test_pipeline.py::test_estratificacion PASSED          [ 75%]
+sumativa3/pruebas/test_pipeline.py::test_reproducibilidad_particion PASSED [ 80%]
+sumativa3/pruebas/test_pipeline.py::test_matriz_finita PASSED            [ 85%]
+sumativa3/pruebas/test_pipeline.py::test_rechazar_matriz_no_finita PASSED [ 90%]
+sumativa3/pruebas/test_pipeline.py::test_ajuste_exclusivo_entrenamiento PASSED [ 95%]
+sumativa3/pruebas/test_pipeline.py::test_preprocesamiento_completo PASSED [100%]
+
+- generated xml file: resultados_pytest.xml -
+============================= 20 passed in 2.93s ==============================

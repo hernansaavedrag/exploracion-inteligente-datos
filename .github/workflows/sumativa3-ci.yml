@@ -136,6 +136,8 @@ jobs:
               f.write(f"NOTEBOOK_AUTONOMO={destino}\n")
 
       - name: Ejecutar notebook grupal autonomo
+        env:
+          MPLBACKEND: module://matplotlib_inline.backend_inline
         working-directory: ${{ env.NOTEBOOK_AUTONOMO }}
         run: >
           python -m nbconvert
@@ -187,7 +189,8 @@ jobs:
           assert len(codigo) == 16
           assert not pendientes
           assert not errores
-          assert graficos == 9
+          print(f"Graficos PNG encontrados: {graficos}", flush=True)
+          assert graficos == 9, f"Se esperaban 9 graficos; encontrados: {graficos}"
 
           resumen = (
               "AUDITORIA NOTEBOOK GRUPAL\n"

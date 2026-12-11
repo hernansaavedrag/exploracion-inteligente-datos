@@ -12,6 +12,7 @@ on:
     paths:
       - 'sumativa3/**'
       - '.github/workflows/sumativa3-ci.yml'
+      - '.gitattributes'
 
   pull_request:
     branches:
@@ -21,6 +22,7 @@ on:
     paths:
       - 'sumativa3/**'
       - '.github/workflows/sumativa3-ci.yml'
+      - '.gitattributes'
 
   workflow_dispatch:
 
@@ -65,15 +67,33 @@ jobs:
       - name: Validar fuentes originales
         run: python sumativa3/scripts/cargar_datos.py
 
-      - name: Validar arquitectura del pipeline
+      - name: Validar arquitectura original
         run: python sumativa3/scripts/pipeline_final.py
 
-      - name: Ejecutar pruebas automatizadas
+      - name: Validar pipeline grupal
+        run: python sumativa3/scripts/pipeline_grupal.py
+
+      - name: Ejecutar todas las pruebas automatizadas
         run: >
           python -m pytest
-          sumativa3/pruebas/test_pipeline.py
+          sumativa3/pruebas/
           -v
           --junitxml=resultados_ci.xml
+
+      - name: Verificar las 68 pruebas
+        shell: python
+        run: |
+          import xml.etree.ElementTree as ET
+
+          raiz = ET.parse("resultados_ci.xml").getroot()
+          pruebas = list(raiz.iter("testcase"))
+
+          assert len(pruebas) == 68
+          assert not list(raiz.iter("failure"))
+          assert not list(raiz.iter("error"))
+          assert not list(raiz.iter("skipped"))
+
+          print("68/68 pruebas aprobadas")
 
       - name: Registrar kernel de validacion
         run: >
@@ -92,6 +112,100 @@ jobs:
           --ExecutePreprocessor.kernel_name=mcdi503-s3
           sumativa3/notebooks/hernan_f4.ipynb
 
+      - name: Generar notebook grupal
+        run: python sumativa3/scripts/crear_notebook_grupal.py
+
+      - name: Preparar ejecucion autonoma
+        shell: python
+        run: |
+          import os
+          import shutil
+          from pathlib import Path
+
+          origen = Path(
+              "sumativa3/notebooks/"
+              "mcdi503_f4_sumativo_grupo1.ipynb"
+          )
+
+          destino = Path(os.environ["RUNNER_TEMP"]) / "mcdi503_autonomo"
+          destino.mkdir(parents=True, exist_ok=True)
+
+          shutil.copy2(origen, destino / origen.name)
+
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+              f.write(f"NOTEBOOK_AUTONOMO={destino}\n")
+
+      - name: Ejecutar notebook grupal autonomo
+        working-directory: ${{ env.NOTEBOOK_AUTONOMO }}
+        run: >
+          python -m nbconvert
+          --to notebook
+          --execute
+          --inplace
+          --ExecutePreprocessor.timeout=300
+          --ExecutePreprocessor.kernel_name=mcdi503-s3
+          mcdi503_f4_sumativo_grupo1.ipynb
+
+      - name: Auditar notebook grupal
+        shell: python
+        run: |
+          import os
+          import nbformat
+          from pathlib import Path
+
+          ruta = (
+              Path(os.environ["NOTEBOOK_AUTONOMO"])
+              / "mcdi503_f4_sumativo_grupo1.ipynb"
+          )
+
+          nb = nbformat.read(ruta, as_version=4)
+          nbformat.validate(nb)
+
+          codigo = [
+              c for c in nb.cells
+              if c.cell_type == "code"
+          ]
+
+          pendientes = [
+              c for c in codigo
+              if c.execution_count is None
+          ]
+
+          errores = [
+              o for c in codigo
+              for o in c.outputs
+              if o.output_type == "error"
+          ]
+
+          graficos = sum(
+              "image/png" in o.get("data", {})
+              for c in codigo
+              for o in c.outputs
+          )
+
+          assert len(nb.cells) == 39
+          assert len(codigo) == 16
+          assert not pendientes
+          assert not errores
+          assert graficos == 9
+
+          resumen = (
+              "AUDITORIA NOTEBOOK GRUPAL\n"
+              f"Total celdas: {len(nb.cells)}\n"
+              f"Codigo: {len(codigo)}\n"
+              f"Ejecutadas: {len(codigo)-len(pendientes)}\n"
+              f"Pendientes: {len(pendientes)}\n"
+              f"Errores: {len(errores)}\n"
+              f"Graficos: {graficos}\n"
+              "AUDITORIA: OK\n"
+          )
+
+          print(resumen)
+
+          Path("auditoria_notebook_ci.txt").write_text(
+              resumen, encoding="utf-8"
+          )
+
       - name: Publicar evidencia de pruebas
         if: always()
         uses: actions/upload-artifact@v4
@@ -99,5 +213,7 @@ jobs:
           name: evidencia-${{ matrix.os }}
           path: |
             resultados_ci.xml
+            auditoria_notebook_ci.txt
             sumativa3/notebooks/hernan_f4.ipynb
+            ${{ runner.temp }}/mcdi503_autonomo/mcdi503_f4_sumativo_grupo1.ipynb
           retention-days: 30

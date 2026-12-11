@@ -2,3 +2,8 @@
 # Archivos binarios del proyecto
 *.pdf binary
 *.png binary
+
+# Sumativa 3 - Preservacion exacta de fuentes originales
+sumativa3/datos/titanic.csv -text
+sumativa3/datos/externos/*.csv -text
+sumativa3/datos/externos/*.json -text

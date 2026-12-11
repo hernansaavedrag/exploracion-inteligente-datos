@@ -1,0 +1,23 @@
+[
+    {
+        "pais": "GB",
+        "url": "https://download.geonames.org/export/dump/GB.zip",
+        "fecha_descarga_utc": "2026-12-03T23:30:51.479266+00:00",
+        "ultima_modificacion": "Thu, 03 Dec 2026 02:51:03 GMT",
+        "sha256": "640cb6b9c841c3b450411a43334334a2fd8bce49057229ec768a805e250d66f4"
+    },
+    {
+        "pais": "FR",
+        "url": "https://download.geonames.org/export/dump/FR.zip",
+        "fecha_descarga_utc": "2026-12-03T23:30:56.291758+00:00",
+        "ultima_modificacion": "Thu, 03 Dec 2026 02:50:59 GMT",
+        "sha256": "92b61967cd661c3b4a01900a3fd8152011f369658f6914731ab26c239a1165e5"
+    },
+    {
+        "pais": "IE",
+        "url": "https://download.geonames.org/export/dump/IE.zip",
+        "fecha_descarga_utc": "2026-12-03T23:30:59.174183+00:00",
+        "ultima_modificacion": "Thu, 03 Dec 2026 02:51:25 GMT",
+        "sha256": "f1c2a35861d0877bd72ebc42b0b8eebbfa0196afeb5e6eca269c72c2f70560f1"
+    }
+]
